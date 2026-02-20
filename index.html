@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar: Life on Pandora — Eywa's Trial</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Embedded Form Styling */
+        .form-container {
+            margin: 30px auto;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .form-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pandora-container">
+        <!-- Floating spores animation -->
+        <div class="spores-container" id="spores"></div>
+
+        <!-- Oxygen Display -->
+        <div class="oxygen-display" id="oxygenDisplay" style="display: none;">
+            <div class="oxygen-bar-container">
+                <div class="oxygen-bar" id="oxygenBar"></div>
+            </div>
+            <div class="oxygen-timer" id="oxygenTimer">45:00</div>
+            <div class="oxygen-label">OXYGEN REMAINING</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="event-header">
+                <h1 class="event-title bioluminescent-text">🌌 Avatar: Life on Pandora</h1>
+                <h2 class="event-subtitle">Eywa's Trial</h2>
+                <p class="event-description">
+                    Prove your worthiness to survive on Pandora.
+                    Think logically, adapt under pressure, preserve your oxygen.
+                </p>
+            </div>
+
+            <!-- Google Form Embed -->
+            <div class="form-container">
+                <iframe 
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSc3WHCKIye6hf6ELVAzx1-i8TK5i-hVCgEbs1b1-xqTBvsXNA/viewform">
+                    Loading…
+                </iframe>
+            </div>
+
+            <!-- Begin Button -->
+            <button class="start-trial-btn" id="startTrial" onclick="
+                console.log('Button clicked, pandoraGame:', window.pandoraGame);
+                if (window.pandoraGame) {
+                    window.pandoraGame.startTrial();
+                } else {
+                    console.log('pandoraGame not found');
+                }
+            ">
+                BEGIN EYWA'S TRIAL
+            </button>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div class="modal" id="gameOverModal">
+            <div class="modal-content">
+                <h2>🌌 Trial Complete</h2>
+                <div id="gameOverMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

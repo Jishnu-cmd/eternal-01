@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 3: Ikran Bonding - Eywa's Trial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stage-styles.css">
+</head>
+<body>
+    <div class="pandora-container stage3-bg">
+        <!-- Floating spores animation -->
+        <div class="spores-container" id="spores"></div>
+        
+        <!-- Mountain-specific floating elements -->
+        <div class="floating-elements" id="mountainElements"></div>
+        
+        <!-- Oxygen Display -->
+        <div class="oxygen-display">
+            <div class="oxygen-bar-container">
+                <div class="oxygen-bar" id="oxygenBar"></div>
+            </div>
+            <div class="oxygen-timer" id="oxygenTimer">45:00</div>
+            <div class="oxygen-label">OXYGEN REMAINING</div>
+        </div>
+
+        <!-- Back to Hub -->
+        <div class="back-to-hub">
+            <button onclick="window.location.href='index.html'">← Back to Hub</button>
+        </div>
+
+        <!-- Stage Content -->
+        <div class="stage-content">
+            <div class="stage-header">
+                <div class="stage-icon">🐉</div>
+                <h1 class="bioluminescent-text">Ikran Bonding</h1>
+                <p>Choose the optimal path through the floating mountains. Make greedy decisions to maximize your bond strength.</p>
+                <div class="attempts-indicator">
+                    <span id="attemptsRemaining">Attempts: ∞</span>
+                </div>
+            </div>
+
+            <div class="challenge-container" id="challengeContainer">
+                <!-- Challenge will be loaded here -->
+            </div>
+
+            <div class="stage-completion" id="stageCompletion" style="display: none;">
+                <div class="completion-message">
+                    <h2>🐉 Ikran Bond Formed</h2>
+                    <p>Your optimal decision-making has earned the trust of your ikran. The Tree of Souls awaits your final trial...</p>
+                    <button class="next-stage-btn" onclick="proceedToNextStage()">Approach Tree of Souls</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="stage3.js"></script>
+</body>
+</html>

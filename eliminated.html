@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminated - Eywa's Trial</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stage-styles.css">
+
+    <style>
+        /* Embedded form styling */
+        .elimination-form {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(239, 68, 68, 0.6);
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #ef4444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        .elimination-form iframe {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pandora-container elimination-bg">
+
+        <!-- Floating spores animation -->
+        <div class="spores-container" id="spores"></div>
+
+        <!-- Elimination Content -->
+        <div class="elimination-page">
+
+            <div class="elimination-header">
+                <div class="elimination-skull">💀</div>
+                <h1 class="elimination-title">ELIMINATED</h1>
+                <p class="elimination-subtitle">Your oxygen has been depleted</p>
+            </div>
+
+            <div class="elimination-message-container">
+
+                <div class="pandora-quote">
+                    <p>"Pandora has claimed another soul..."</p>
+                </div>
+
+                <!-- Trial Stats -->
+                <div class="trial-statistics" id="trialStats"></div>
+
+                <!-- 🔽 GOOGLE FORM EMBEDDED HERE 🔽 -->
+                <div class="elimination-form">
+                    <h3 class="form-title">Submit Your Details</h3>
+                    <iframe id="eliminationFormIframe" src="" width="100%" height="650" frameborder="0" marginheight="0"
+                        marginwidth="0">
+                        Loading…
+                    </iframe>
+                </div>
+
+                <!-- Final Judgment -->
+                <div class="eywa-judgment">
+                    <p class="eywa-text">
+                        "Not all who enter Pandora are worthy of Eywa's blessing."
+                    </p>
+                    <div class="final-verdict">TRIAL FAILED</div>
+                </div>
+
+            </div>
+
+            <div class="elimination-atmosphere">
+                <div class="floating-souls" id="floatingSouls"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadEliminationData();
+            createEliminationAtmosphere();
+            createSpores();
+        });
+
+        function loadEliminationData() {
+            const eliminationData = localStorage.getItem('eliminationData');
+            const iframe = document.getElementById('eliminationFormIframe');
+            if (eliminationData) {
+                const data = JSON.parse(eliminationData);
+                displayTrialStats(data);
+                // Set prefilled form URL
+                if (iframe && data.formUrl) {
+                    iframe.src = data.formUrl;
+                } else if (iframe) {
+                    iframe.src = 'https://docs.google.com/forms/d/e/1FAIpQLScnVXttE0epgRP2XiyCq8ElWE5l1JTv9EKGxoEInLYOsZVzKQ/viewform?usp=pp_url&entry.2039261618=45%3A00';
+                }
+            } else {
+                displayTrialStats({
+                    stagesCompleted: 0,
+                    totalMistakes: 0,
+                    timeSurvived: '00:00'
+                });
+                if (iframe) {
+                    iframe.src = 'https://docs.google.com/forms/d/e/1FAIpQLScnVXttE0epgRP2XiyCq8ElWE5l1JTv9EKGxoEInLYOsZVzKQ/viewform?usp=pp_url&entry.2039261618=45%3A00';
+                }
+            }
+        }
+
+        function displayTrialStats(data) {
+            const statsContainer = document.getElementById('trialStats');
+            statsContainer.innerHTML = `
+                <h3>Trial Statistics</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="stat-icon">🏔️</span>
+                        <span class="stat-label">Stages Completed</span>
+                        <span class="stat-value">${data.stagesCompleted}/4</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">❌</span>
+                        <span class="stat-label">Total Mistakes</span>
+                        <span class="stat-value">${data.totalMistakes}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⏱️</span>
+                        <span class="stat-label">Time Survived</span>
+                        <span class="stat-value">${data.timeSurvived}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createEliminationAtmosphere() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createFloatingSoul, i * 1000);
+            }
+            setInterval(createFloatingSoul, 3000);
+        }
+
+        function createFloatingSoul() {
+            const container = document.getElementById('floatingSouls');
+            if (!container) return;
+
+            const soul = document.createElement('div');
+            soul.className = 'floating-soul';
+            soul.textContent = '👻';
+            soul.style.left = Math.random() * 100 + '%';
+            soul.style.animationDuration = (8 + Math.random() * 4) + 's';
+
+            container.appendChild(soul);
+
+            setTimeout(() => soul.remove(), 12000);
+        }
+
+        function createSpores() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createSpore, i * 200);
+            }
+            setInterval(createSpore, 1500);
+        }
+
+        function createSpore() {
+            const container = document.getElementById('spores');
+            if (!container) return;
+
+            const spore = document.createElement('div');
+            spore.className = 'spore';
+            spore.style.left = Math.random() * 100 + '%';
+            spore.style.animationDuration = (6 + Math.random() * 4) + 's';
+            spore.style.background = 'rgba(239, 68, 68, 0.6)';
+            spore.style.boxShadow = '0 0 10px rgba(239, 68, 68, 0.8)';
+
+            container.appendChild(spore);
+
+            setTimeout(() => spore.remove(), 10000);
+        }
+    </script>
+
+</body>
+
+</html>

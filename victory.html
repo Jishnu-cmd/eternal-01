@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victory — Eywa's Trial Complete</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .victory-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .victory-card {
+            background: rgba(0, 0, 0, 0.75);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            box-shadow:
+                0 0 60px rgba(0, 212, 255, 0.2),
+                inset 0 0 40px rgba(0, 212, 255, 0.05);
+            animation: victoryReveal 1s ease-out;
+        }
+
+        @keyframes victoryReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .victory-icon {
+            font-size: 5rem;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 30px var(--pandora-glow));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 30px var(--pandora-glow));
+            }
+
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 50px var(--pandora-glow));
+            }
+        }
+
+        .victory-title {
+            font-size: 2rem;
+            color: var(--pandora-primary);
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px var(--pandora-glow);
+        }
+
+        .victory-subtitle {
+            font-size: 1.15rem;
+            color: var(--pandora-text-dim);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .victory-rank {
+            font-size: 1.4rem;
+            color: var(--pandora-accent);
+            margin-bottom: 28px;
+            font-weight: bold;
+        }
+
+        .trial-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .trial-stats .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: rgba(0, 212, 255, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .trial-stats .stat-label {
+            color: var(--pandora-text-dim);
+        }
+
+        .trial-stats .stat-value {
+            color: var(--pandora-primary);
+            font-weight: bold;
+        }
+
+        .eywa-message {
+            font-style: italic;
+            color: var(--pandora-text-dim);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .victory-badge {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: var(--pandora-accent);
+            margin-bottom: 32px;
+            font-weight: bold;
+        }
+
+        .victory-btn {
+            padding: 16px 36px;
+            background: linear-gradient(45deg,
+                    var(--pandora-accent),
+                    var(--pandora-primary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .victory-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pandora-container">
+        <div class="spores-container" id="spores"></div>
+
+        <div class="victory-page">
+            <div class="victory-card">
+                <div class="victory-icon">🌟</div>
+
+                <h1 class="victory-title bioluminescent-text">
+                    Trial Complete
+                </h1>
+
+                <p class="victory-subtitle">
+                    You have passed all four trials of Eywa.
+                </p>
+
+                <div class="victory-rank" id="victoryRank">
+                    🥇 Chosen by Eywa
+                </div>
+
+                <div class="trial-stats" id="trialStats">
+                    <!-- Filled by JS -->
+                </div>
+
+                <p class="eywa-message">
+                    "Eywa sees you, and you are found worthy."
+                </p>
+
+                <div class="victory-badge">
+                    TRIAL SUCCESSFUL
+                </div>
+
+                <!-- ✅ GOOGLE FORM EMBEDDED WITH PREFILLED TIME -->
+                <div
+                    style="margin-top: 24px; padding: 20px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(0, 212, 255, 0.4); border-radius: 14px; box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);">
+                    <h3
+                        style="text-align: center; margin-bottom: 15px; color: var(--pandora-primary); letter-spacing: 2px; text-transform: uppercase; font-size: 1.1rem;">
+                        Submit Your Details</h3>
+                    <iframe id="victoryFormIframe" src="" width="100%" height="650" frameborder="0" marginheight="0"
+                        marginwidth="0" style="border-radius: 10px;">
+                        Loading…
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        (function () {
+            const victoryData = JSON.parse(
+                localStorage.getItem('victoryData') || '{}'
+            );
+
+            const rankEl = document.getElementById('victoryRank');
+            const statsEl = document.getElementById('trialStats');
+
+            if (victoryData.rank) {
+                rankEl.textContent = victoryData.rank;
+            }
+
+            const stats = [
+                {
+                    label: 'Remaining Oxygen',
+                    value: victoryData.remainingOxygen ?? '—'
+                },
+                {
+                    label: 'Total Mistakes',
+                    value: victoryData.totalMistakes ?? '—'
+                },
+                {
+                    label: 'Stages Completed',
+                    value: '4 / 4 ✓'
+                }
+            ];
+
+            statsEl.innerHTML = stats.map(stat => `
+                <div class="stat-item">
+                    <span class="stat-label">${stat.label}</span>
+                    <span class="stat-value">${stat.value}</span>
+                </div>
+            `).join('');
+
+            // Set prefilled form URL
+            const formIframe = document.getElementById('victoryFormIframe');
+            if (formIframe && victoryData.formUrl) {
+                formIframe.src = victoryData.formUrl;
+            } else if (formIframe) {
+                formIframe.src = 'https://docs.google.com/forms/d/e/1FAIpQLSe6AxbD6j45K_Bw_xGMXLG5fFGZCs0kjKSzD3RtVaEBF4l5eA/viewform?usp=pp_url&entry.2039261618=00%3A00';
+            }
+
+            // Atmospheric spores
+            const container = document.getElementById('spores');
+            if (container && window.pandoraGame) {
+                for (let i = 0; i < 15; i++) {
+                    const spore = document.createElement('div');
+                    spore.className = 'spore';
+                    spore.style.left = Math.random() * 100 + '%';
+                    spore.style.animationDelay = Math.random() * 5 + 's';
+                    spore.style.animationDuration =
+                        (6 + Math.random() * 4) + 's';
+                    container.appendChild(spore);
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>

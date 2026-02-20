@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 4: Tree of Souls - Eywa's Trial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stage-styles.css">
+</head>
+<body>
+    <div class="pandora-container stage4-bg">
+        <!-- Floating spores animation -->
+        <div class="spores-container" id="spores"></div>
+        
+        <!-- Sacred-specific floating elements -->
+        <div class="floating-elements" id="sacredElements"></div>
+        
+        <!-- Oxygen Display -->
+        <div class="oxygen-display">
+            <div class="oxygen-bar-container">
+                <div class="oxygen-bar" id="oxygenBar"></div>
+            </div>
+            <div class="oxygen-timer" id="oxygenTimer">45:00</div>
+            <div class="oxygen-label">OXYGEN REMAINING</div>
+        </div>
+
+        <!-- Back to Hub -->
+        <div class="back-to-hub">
+            <button onclick="window.location.href='index.html'">← Back to Hub</button>
+        </div>
+
+        <!-- Stage Content -->
+        <div class="stage-content">
+            <div class="stage-header">
+                <div class="stage-icon">🌳</div>
+                <h1 class="bioluminescent-text">Tree of Souls</h1>
+                <p>The final trial. Eywa tests your complete mastery - logic, debugging, and algorithmic thinking combined.</p>
+                <div class="warning-indicator">
+                    <span>⚠️ ONE ATTEMPT ONLY ⚠️</span>
+                </div>
+            </div>
+
+            <div class="final-challenge-container" id="finalChallengeContainer">
+                <!-- Final challenge will be loaded here -->
+            </div>
+
+            <div class="stage-completion" id="stageCompletion" style="display: none;">
+                <div class="completion-message">
+                    <h2>🌟 Chosen by Eywa</h2>
+                    <p>You have proven yourself worthy of Pandora's greatest secrets. The Tree of Souls recognizes your mastery.</p>
+                    <button class="complete-trial-btn" onclick="completeTrial()">Complete Trial</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="stage4.js"></script>
+</body>
+</html>
